@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Requests — Student Services System</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<div class="dashboard-layout">
+
+  <!-- ======================== SIDEBAR ======================== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">Student Services</span>
+          <span class="logo-sub">Student Portal</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <p class="nav-section-label">Main</p>
+        <a href="dashboard.html" class="nav-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          My Requests
+        </a>
+        <a href="create-request.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          New Request
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebar-avatar">S</div>
+        <div>
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-id">Student</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm w-full" id="logout-btn" style="margin-top:var(--space-2);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======================== MAIN ======================== -->
+  <div class="main-content">
+    <div class="page-header">
+      <div>
+        <h3 class="page-title">My Requests</h3>
+        <p class="page-subtitle">View and manage all your submitted requests</p>
+      </div>
+      <a href="create-request.html" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Request
+      </a>
+    </div>
+
+    <div class="page-body">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Search by subject or ID..." />
+        </div>
+        <select class="toolbar-select" id="filter-status">
+          <option value="">All Statuses</option>
+          <option value="Draft">Draft</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        <select class="toolbar-select" id="filter-type">
+          <option value="">All Types</option>
+          <option value="Concern">Concern</option>
+          <option value="Appointment">Appointment</option>
+          <option value="Inquiry">Inquiry</option>
+        </select>
+        <select class="toolbar-select" id="sort-order">
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
+        </select>
+        <div style="display:flex; gap:var(--space-2); align-items:center; margin-left:auto;">
+          <label class="form-label text-sm" style="margin:0; color:var(--color-text-muted);">From</label>
+          <input type="date" class="toolbar-select" id="filter-date-from" style="padding:0.5rem var(--space-3);" />
+          <label class="form-label text-sm" style="margin:0; color:var(--color-text-muted);">To</label>
+          <input type="date" class="toolbar-select" id="filter-date-to" style="padding:0.5rem var(--space-3);" />
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div id="requests-loading" class="loading-overlay">
+          <div class="spinner spinner-lg"></div>
+        </div>
+
+        <div id="requests-table-wrapper" style="display:none;">
+          <div class="table-wrapper" style="border:none; border-radius:0;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:40px;">Type</th>
+                  <th>Subject</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Last Updated</th>
+                  <th style="width:80px;"></th>
+                </tr>
+              </thead>
+              <tbody id="requests-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="requests-empty" class="empty-state" style="display:none;">
+          <div class="empty-state-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>No requests yet</h3>
+          <p>Create one to get started — submit a concern, book an appointment, or ask an inquiry.</p>
+          <a href="create-request.html" class="btn btn-primary btn-sm">Create your first request</a>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

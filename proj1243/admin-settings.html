@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Admin | Student Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    <span>Student Services</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="admin-dashboard.html" class="sidebar-link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a href="admin-requests.html" class="sidebar-link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Requests Inbox
+    </a>
+    <a href="admin-settings.html" class="sidebar-link active">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 0-14.14 0M4.93 19.07a10 10 0 0 0 14.14 0"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+      Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="sidebar-avatar" style="background:var(--color-primary); color:#fff;">A</div>
+      <div>
+        <div class="user-name" id="sidebar-name">Admin</div>
+        <div class="user-role" style="color:var(--color-primary); font-weight:500;">Administrator</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm w-full" id="logout-btn" style="margin-top:var(--space-2);">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main-content">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Settings</h1>
+      <p class="page-subtitle">Manage system configuration, categories, templates, and admin accounts</p>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+  <!-- ── Categories ── -->
+  <div class="settings-section card">
+    <div class="settings-section-header">
+      <div>
+        <h2 class="settings-section-title">Request Categories</h2>
+        <p class="settings-section-desc">Categories shown when students create a request.</p>
+      </div>
+    </div>
+    <div id="categories-list" class="item-list">
+      <div class="spinner" style="margin:var(--space-4) auto;"></div>
+    </div>
+    <div class="add-item-row">
+      <input type="text" id="new-category-input" class="form-input" placeholder="New category name" />
+      <button class="btn btn-primary btn-sm" id="add-category-btn">Add Category</button>
+    </div>
+  </div>
+
+  <!-- ── Response Templates ── -->
+  <div class="settings-section card">
+    <div class="settings-section-header">
+      <div>
+        <h2 class="settings-section-title">Response Templates</h2>
+        <p class="settings-section-desc">Pre-written responses that admins can insert when handling a request.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" id="add-template-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Template
+      </button>
+    </div>
+    <div id="templates-list" class="templates-grid">
+      <div class="spinner" style="margin:var(--space-4) auto;"></div>
+    </div>
+  </div>
+
+  <!-- ── Appointment Slots ── -->
+  <div class="settings-section card">
+    <div class="settings-section-header">
+      <div>
+        <h2 class="settings-section-title">Appointment Slots</h2>
+        <p class="settings-section-desc">Define available appointment dates and time windows.</p>
+      </div>
+    </div>
+    <div id="slots-list" class="item-list">
+      <div class="spinner" style="margin:var(--space-4) auto;"></div>
+    </div>
+    <div class="add-item-row" style="gap:var(--space-2);flex-wrap:wrap;">
+      <input type="date" id="new-slot-date" class="form-input" style="max-width:180px;" />
+      <select id="new-slot-time" class="form-select" style="max-width:200px;">
+        <option value="Morning (8AM - 12PM)">Morning (8AM - 12PM)</option>
+        <option value="Afternoon (1PM - 5PM)">Afternoon (1PM - 5PM)</option>
+        <option value="Full Day">Full Day</option>
+      </select>
+      <input type="number" id="new-slot-capacity" class="form-input" placeholder="Max capacity" min="1" max="100" style="max-width:160px;" />
+      <button class="btn btn-primary btn-sm" id="add-slot-btn">Add Slot</button>
+    </div>
+  </div>
+
+  <!-- ── Admin Accounts ── -->
+  <div class="settings-section card">
+    <div class="settings-section-header">
+      <div>
+        <h2 class="settings-section-title">Admin Accounts</h2>
+        <p class="settings-section-desc">Grant or revoke admin access to user accounts.</p>
+      </div>
+    </div>
+    <div id="admins-list" class="item-list">
+      <div class="spinner" style="margin:var(--space-4) auto;"></div>
+    </div>
+    <div class="add-item-row">
+      <input type="email" id="new-admin-email" class="form-input" placeholder="Student email to promote" />
+      <button class="btn btn-primary btn-sm" id="add-admin-btn">Promote to Admin</button>
+    </div>
+  </div>
+
+  </div><!-- /page-body -->
+
+</main>
+
+<!-- Template Modal -->
+<div class="modal-overlay" id="template-overlay" style="display:none;">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="template-modal-title">New Template</h2>
+      <button class="modal-close" id="template-modal-close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="template-edit-id" />
+      <div class="form-group">
+        <label class="form-label" for="template-title-input">Template Title</label>
+        <input type="text" id="template-title-input" class="form-input" placeholder="e.g. Academic Concern Acknowledged" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="template-content-input">Template Content</label>
+        <textarea id="template-content-input" class="form-textarea" rows="6" placeholder="Write the template response…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="template-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="template-save-btn">Save Template</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="js/admin-settings.js"></script>
+</body>
+</html>

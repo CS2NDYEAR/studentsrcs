@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — Student Services System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+</head>
+<body class="admin-body">
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>Student Services</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="admin-dashboard.html" class="sidebar-link active">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a href="admin-requests.html" class="sidebar-link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Requests Inbox
+    </a>
+    <a href="admin-settings.html" class="sidebar-link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M22 12h-2M19.07 19.07l-1.41-1.41M12 22v-2M4.93 19.07l1.41-1.41M2 12h2M4.93 4.93l1.41 1.41M12 2v2"/></svg>
+      Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="sidebar-avatar" style="background:var(--color-primary); color:#fff;">A</div>
+      <div>
+        <div class="user-name" id="sidebar-name">Admin</div>
+        <div class="user-role" style="color:var(--color-primary); font-weight:500;">Administrator</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm w-full" id="logout-btn" style="margin-top:var(--space-2);">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main-content">
+
+  <!-- Notification dropdown -->
+  <div class="notif-dropdown" id="notif-dropdown" style="display:none;">
+    <div class="notif-dropdown-header">
+      <span class="notif-dropdown-title">Recent Activity</span>
+      <a href="admin-requests.html" class="btn btn-ghost btn-xs">View All</a>
+    </div>
+    <div id="notif-list"><div style="padding:var(--space-6);text-align:center;"><div class="spinner" style="margin:0 auto;"></div></div></div>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Admin Dashboard</h1>
+      <p class="page-subtitle" id="dashboard-date">Loading...</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:var(--space-3);">
+      <button class="notif-bell" id="notif-bell" title="Recent activity">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge" id="notif-badge" style="display:none;">0</span>
+      </button>
+      <a href="admin-requests.html" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        View All Requests
+      </a>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <div id="dash-loading" class="loading-overlay"><div class="spinner spinner-lg"></div></div>
+
+    <div id="dash-content" style="display:none;">
+      <!-- Stat Tiles -->
+      <div class="grid grid-4 gap-4" style="margin-bottom:var(--space-4);" id="stat-tiles">
+        <div class="stat-tile highlight">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value" id="stat-pending">—</div>
+          <div class="stat-sub">Awaiting review</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value" id="stat-inprogress" style="color:var(--color-primary);">—</div>
+          <div class="stat-sub">Being handled</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Resolved</div>
+          <div class="stat-value" id="stat-resolved" style="color:var(--color-resolved);">—</div>
+          <div class="stat-sub">Closed successfully</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Rejected</div>
+          <div class="stat-value" id="stat-rejected" style="color:var(--color-rejected);">—</div>
+          <div class="stat-sub">Closed with reason</div>
+        </div>
+        <div class="stat-tile" style="border-color:var(--color-primary-muted);">
+          <div class="stat-label">Created Today</div>
+          <div class="stat-value" id="stat-today">—</div>
+          <div class="stat-sub">New today</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Total Open</div>
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-sub">All active requests</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Concerns</div>
+          <div class="stat-value" id="stat-concerns">—</div>
+          <div class="stat-sub">Type: Concern</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Appointments</div>
+          <div class="stat-value" id="stat-appointments">—</div>
+          <div class="stat-sub">Type: Appointment</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-1 gap-4" style="margin-bottom:var(--space-4);">
+        <div class="card">
+          <div class="card-header"><h5 class="card-title">Requests by Type</h5></div>
+          <div style="position:relative; height:180px; padding: 0 var(--space-4) var(--space-3);">
+            <canvas id="chart-by-type"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h5 class="card-title">Requests Over Time (Last 30 Days)</h5></div>
+          <div style="position:relative; height:180px; padding: 0 var(--space-4) var(--space-3);">
+            <canvas id="chart-over-time"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script type="module" src="js/admin-dashboard.js"></script>
+</body>
+</html>

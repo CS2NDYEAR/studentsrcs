@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request Details — Student Services System</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <div class="logo-text"><span class="logo-title">Student Services</span><span class="logo-sub">Student Portal</span></div>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <p class="nav-section-label">Main</p>
+        <a href="dashboard.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          My Requests
+        </a>
+        <a href="create-request.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          New Request
+        </a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebar-avatar">S</div>
+        <div>
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-id">Student</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm w-full" id="logout-btn" style="margin-top:var(--space-2);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="page-header" id="page-header">
+      <div>
+        <h3 class="page-title" id="page-title">Request Details</h3>
+        <p class="page-subtitle" id="page-subtitle">Loading...</p>
+      </div>
+      <div style="display:flex; gap:var(--space-3);">
+        <a href="dashboard.html" class="btn btn-ghost">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          My Requests
+        </a>
+        <button class="btn btn-outline" id="edit-btn" style="display:none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-ghost" id="delete-btn" style="color:var(--color-error); border-color:var(--color-error);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <div class="page-body" id="page-body">
+      <div id="view-loading" class="loading-overlay"><div class="spinner spinner-lg"></div></div>
+
+      <div id="view-content" style="display:none;">
+        <!-- Edit-locked banner -->
+        <div class="alert alert-warning hidden" id="edit-locked-banner">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>You can only edit requests while the status is <strong>Pending</strong>.</span>
+        </div>
+
+        <div class="grid grid-2 gap-6" style="grid-template-columns: 1fr 320px; align-items:start;">
+
+          <!-- LEFT: Request Details -->
+          <div>
+            <!-- Info Card -->
+            <div class="card" style="margin-bottom:var(--space-5);">
+              <div class="card-header">
+                <h5 class="card-title" id="detail-subject">—</h5>
+                <span id="detail-status-badge"></span>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="grid grid-2 gap-4">
+                  <div>
+                    <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Type</p>
+                    <p class="text-sm" id="detail-type" style="color:var(--color-text); font-weight:500;">—</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Category</p>
+                    <p class="text-sm" id="detail-category" style="color:var(--color-text);">—</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Submitted</p>
+                    <p class="text-sm" id="detail-created" style="color:var(--color-text);">—</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Last Updated</p>
+                    <p class="text-sm" id="detail-updated" style="color:var(--color-text);">—</p>
+                  </div>
+                </div>
+
+                <!-- Appointment details (conditionally shown) -->
+                <div id="appt-detail-row" style="display:none;">
+                  <hr class="divider">
+                  <div class="grid grid-2 gap-4" style="margin-top:var(--space-4);">
+                    <div>
+                      <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Preferred Date</p>
+                      <p class="text-sm" id="detail-appt-date" style="color:var(--color-text);">—</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Time Window</p>
+                      <p class="text-sm" id="detail-appt-time" style="color:var(--color-text);">—</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Mode</p>
+                      <p class="text-sm" id="detail-appt-mode" style="color:var(--color-text);">—</p>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="divider">
+                <div>
+                  <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--space-2);">Description</p>
+                  <p class="text-sm" id="detail-description" style="color:var(--color-text-secondary); line-height:1.75; white-space:pre-wrap;">—</p>
+                </div>
+
+                <!-- Attachments -->
+                <div id="attachments-section" style="display:none;">
+                  <hr class="divider">
+                  <p class="text-xs text-muted font-semibold" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--space-3);">Attachments</p>
+                  <div id="attachments-list" class="flex flex-col gap-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Note (read-only, shown when present) -->
+            <div class="card" id="admin-note-card" style="display:none; border-left: 4px solid var(--color-primary);">
+              <div style="display:flex; align-items:center; gap:var(--space-2); margin-bottom:var(--space-3);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span class="text-sm font-semibold" style="color:var(--color-primary);">Admin Note</span>
+              </div>
+              <p class="text-sm" id="admin-note-text" style="color:var(--color-text-secondary); white-space:pre-wrap; line-height:1.7;">—</p>
+            </div>
+          </div>
+
+          <!-- RIGHT: Timeline -->
+          <div>
+            <div class="card">
+              <div class="card-header"><h5 class="card-title">Status Timeline</h5></div>
+              <div class="timeline" id="status-timeline"></div>
+            </div>
+          </div>
+
+        </div><!-- end grid -->
+
+        <!-- Edit Form (hidden by default, shown on Edit click) -->
+        <div id="edit-form-container" style="display:none; max-width:720px; margin-top:var(--space-6);">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title">Edit Request</h5>
+              <span class="badge badge-pending">Pending Only</span>
+            </div>
+            <form id="edit-form" novalidate>
+              <div class="flex flex-col gap-4">
+                <div class="form-group">
+                  <label class="form-label" for="edit-subject">Subject <span class="required">*</span></label>
+                  <input type="text" class="form-input" id="edit-subject" maxlength="120" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="edit-category">Category <span class="required">*</span></label>
+                  <select class="form-select" id="edit-category" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="edit-description">
+                    Description <span class="required">*</span>
+                    <span id="edit-desc-counter" style="margin-left:auto;font-weight:400;font-size:var(--text-xs);color:var(--color-text-muted);">0 / 1000</span>
+                  </label>
+                  <textarea class="form-textarea" id="edit-description" rows="5" maxlength="1000" required></textarea>
+                </div>
+                <div id="edit-appt-extras" style="display:none;">
+                  <hr class="divider">
+                  <div class="grid grid-2 gap-4">
+                    <div class="form-group">
+                      <label class="form-label" for="edit-appt-date">Preferred Date</label>
+                      <input type="date" class="form-input" id="edit-appt-date" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="edit-appt-time">Time Window</label>
+                      <select class="form-select" id="edit-appt-time">
+                        <option value="8:00 AM - 10:00 AM">8:00 AM – 10:00 AM</option>
+                        <option value="10:00 AM - 12:00 PM">10:00 AM – 12:00 PM</option>
+                        <option value="1:00 PM - 3:00 PM">1:00 PM – 3:00 PM</option>
+                        <option value="3:00 PM - 5:00 PM">3:00 PM – 5:00 PM</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Mode</label>
+                      <div style="display:flex; gap:var(--space-5); margin-top:var(--space-1);">
+                        <label class="form-checkbox-wrapper"><input type="radio" name="edit-mode" value="In-person" style="accent-color:var(--color-primary);" /> In-person</label>
+                        <label class="form-checkbox-wrapper"><input type="radio" name="edit-mode" value="Online" style="accent-color:var(--color-primary);" /> Online</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:var(--space-3); margin-top:var(--space-2);">
+                  <button type="button" class="btn btn-ghost" id="cancel-edit-btn">Cancel</button>
+                  <button type="submit" class="btn btn-primary" id="save-edit-btn">
+                    <span id="save-edit-text">Save Changes</span>
+                    <span id="save-edit-spinner" class="spinner" style="display:none;width:14px;height:14px;border-width:2px;border-color:rgba(255,255,255,0.3);border-top-color:#fff;"></span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay hidden" id="delete-modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h4 class="modal-title">Delete request?</h4>
+        <p class="modal-subtitle" style="color:var(--color-error);">This action cannot be undone.</p>
+      </div>
+      <button class="modal-close" id="delete-modal-close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="text-sm text-secondary" style="margin-bottom:var(--space-4);">
+        You are about to delete the request: <strong id="delete-modal-subject">—</strong>.
+        This record will be archived and no longer visible.
+      </p>
+      <div class="alert alert-warning" style="margin-bottom:var(--space-4);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Type <strong>DELETE</strong> in the field below to confirm.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="delete-confirm-input">Confirmation</label>
+        <input type="text" class="form-input delete-confirm-input" id="delete-confirm-input" placeholder="Type DELETE to confirm" autocomplete="off" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="delete-cancel-btn">Cancel</button>
+      <button class="btn btn-danger" id="delete-confirm-btn" disabled>
+        <span id="del-btn-text">Delete Request</span>
+        <span id="del-btn-spinner" class="spinner" style="display:none;width:14px;height:14px;border-width:2px;border-color:rgba(255,255,255,0.3);border-top-color:#fff;"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- NOT PENDING MODAL -->
+<div class="modal-overlay hidden" id="not-pending-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h4 class="modal-title">Cannot Edit</h4>
+      </div>
+      <button class="modal-close" id="not-pending-close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--color-warning-bg);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-4);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h5 style="margin-bottom:var(--space-2);">This request is no longer pending</h5>
+      <p class="text-sm text-secondary">Requests can only be edited while their status is <strong>Pending</strong>. This request's current status prevents editing.</p>
+    </div>
+    <div class="modal-footer modal-footer-center">
+      <button class="btn btn-primary" id="not-pending-ok">Understood</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="js/view-request.js"></script>
+</body>
+</html>
